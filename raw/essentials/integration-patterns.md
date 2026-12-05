@@ -1,7 +1,7 @@
 ---
 title: "Integration Patterns"
 description: "Three ways to integrate Flowforge into your application."
-canonical_url: "https://relaticle.github.io/essentials/integration-patterns"
+canonical_url: "https://relaticle.github.io/flowforge/essentials/integration-patterns"
 ---
 # Integration Patterns
 
@@ -140,9 +140,7 @@ class TaskBoard extends BoardPage
 }
 ```
 
-**Use when:** You want a standalone Kanban page in your admin panel<br />
-
-**Benefits:** Full Filament integration, automatic registration, built-in actions
+**Use when:** You want a standalone Kanban page in your admin panel<br>**Benefits:** Full Filament integration, automatic registration, built-in actions
 
 ## Resource Integration
 
@@ -200,7 +198,7 @@ public static function getPages(): array
 
 ## Modern board
 
-Every pattern above has a Modern counterpart. A Modern board adds column limits, column summaries, card components, a create-card action, swimlanes and refused moves. It styles itself through a [documented design system](https://relaticle.github.io/essentials/design-system).
+Every pattern above has a Modern counterpart. A Modern board adds column limits, column summaries, card components, a create-card action, swimlanes and refused moves. It styles itself through a [documented design system](https://relaticle.github.io/flowforge/essentials/design-system).
 
 Opt in per page by changing one import:
 
@@ -372,4 +370,4 @@ With `select *`, the joined table's `id` overwrites the card's key on hydration.
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/flowforge/sitemap.md) for all pages.

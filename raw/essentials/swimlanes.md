@@ -1,7 +1,7 @@
 ---
 title: "Swimlanes"
 description: "Group a board into lanes by assignee, priority or any other field."
-canonical_url: "https://relaticle.github.io/essentials/swimlanes"
+canonical_url: "https://relaticle.github.io/flowforge/essentials/swimlanes"
 ---
 # Swimlanes
 
@@ -9,7 +9,7 @@ canonical_url: "https://relaticle.github.io/essentials/swimlanes"
 
 <callout type="info">
 
-Swimlanes work on Modern boards only. A classic board ignores `groupings()`. See [Modern board](https://relaticle.github.io/essentials/integration-patterns#modern-board).
+Swimlanes work on Modern boards only. A classic board ignores `groupings()`. See [Modern board](https://relaticle.github.io/flowforge/essentials/integration-patterns#modern-board).
 
 </callout>
 
@@ -104,4 +104,4 @@ While the board query carries an order, a card dragged within a cell is written 
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/flowforge/sitemap.md) for all pages.

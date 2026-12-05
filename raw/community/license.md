@@ -1,7 +1,7 @@
 ---
 title: "License"
 description: "MIT License terms and what it means for you"
-canonical_url: "https://relaticle.github.io/community/license"
+canonical_url: "https://relaticle.github.io/flowforge/community/license"
 ---
 # License
 
@@ -33,15 +33,9 @@ THE SOFTWARE.
 
 ## What This Means
 
-✅ **You can** use Flowforge in commercial projects<br />
-
-
-✅ **You can** modify and distribute it<br />
-
-
-✅ **You can** use it in closed source projects<br />
-
-
+✅ **You can** use Flowforge in commercial projects<br>
+✅ **You can** modify and distribute it<br>
+✅ **You can** use it in closed source projects<br>
 ✅ **You can** sell applications that include it
 
 Just include the license notice in your copy. That's it!
@@ -49,4 +43,4 @@ Just include the license notice in your copy. That's it!
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/flowforge/sitemap.md) for all pages.

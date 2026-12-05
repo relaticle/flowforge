@@ -1,7 +1,7 @@
 ---
 title: "Troubleshooting"
 description: "Common issues and solutions for Flowforge implementation."
-canonical_url: "https://relaticle.github.io/essentials/troubleshooting"
+canonical_url: "https://relaticle.github.io/flowforge/essentials/troubleshooting"
 ---
 # Troubleshooting
 
@@ -44,14 +44,14 @@ public function board(Board $board): Board
 dd($this->getEloquentQuery()->get());
 ```
 
-1. Check status values match column identifiers:
+2. Check status values match column identifiers:
 
 ```php
 // If your columns are 'todo', 'in_progress', 'done'
 // Your data status field must contain exactly these values
 ```
 
-1. Ensure query returns records:
+3. Ensure query returns records:
 
 ```php
 // Check for global scopes, soft deletes, etc.
@@ -135,7 +135,7 @@ $this->isColumnFullyLoaded('todo'); // Returns true
 @source "../../../../vendor/relaticle/flowforge/resources/views/**/*.blade.php";
 ```
 
-A Modern board needs no `@source` line. If it renders unstyled, run `php artisan filament:assets`. A standalone board also needs `@filamentStyles` in its layout. To restyle a Modern board, see the [Design System](https://relaticle.github.io/essentials/design-system).
+A Modern board needs no `@source` line. If it renders unstyled, run `php artisan filament:assets`. A standalone board also needs `@filamentStyles` in its layout. To restyle a Modern board, see the [Design System](https://relaticle.github.io/flowforge/essentials/design-system).
 
 ### Alpine component errors
 
@@ -144,7 +144,7 @@ A Modern board needs no `@source` line. If it renders unstyled, run `php artisan
 **Causes & Solutions**:
 
 - **Missing Filament assets**: Your layout must include `@filamentStyles` in `<head>` and `@filamentScripts` before `</body>`
-- **Using standalone Livewire without Filament panel**: See [Layout Requirements](https://relaticle.github.io/essentials/integration-patterns#layout-requirements)
+- **Using standalone Livewire without Filament panel**: See [Layout Requirements](https://relaticle.github.io/flowforge/essentials/integration-patterns#layout-requirements)
 - **Asset compilation issues**: Run `npm run build` to recompile assets
 
 ```blade
@@ -228,4 +228,4 @@ If you encounter issues not covered here:
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/flowforge/sitemap.md) for all pages.

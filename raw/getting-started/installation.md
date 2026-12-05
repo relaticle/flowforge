@@ -1,7 +1,7 @@
 ---
 title: "Installation"
 description: "Get started with Flowforge in 90 seconds."
-canonical_url: "https://relaticle.github.io/getting-started/installation"
+canonical_url: "https://relaticle.github.io/flowforge/getting-started/installation"
 ---
 # Installation
 
@@ -42,7 +42,7 @@ Once you have a custom Filament theme set up, add the plugin's views to your the
 
 <alert type="info">
 
-Modern boards ship their own stylesheet and need no `@source` line. See [Modern board](https://relaticle.github.io/essentials/integration-patterns#modern-board).
+Modern boards ship their own stylesheet and need no `@source` line. See [Modern board](https://relaticle.github.io/flowforge/essentials/integration-patterns#modern-board).
 
 </alert>
 
@@ -80,35 +80,11 @@ php artisan flowforge:make-board TaskBoard --model=Task
 
 ## Optional Commands
 
-<table>
-<thead>
-  <tr>
-    <th>
-      Command
-    </th>
-    
-    <th>
-      Action
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <code>
-        php artisan flowforge:repair-positions
-      </code>
-    </td>
-    
-    <td>
-      Fix corrupted or missing position data
-    </td>
-  </tr>
-</tbody>
-</table>
+| Command | Action |
+| --- | --- |
+| `php artisan flowforge:repair-positions` | Fix corrupted or missing position data |
 
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/flowforge/sitemap.md) for all pages.

@@ -1,7 +1,7 @@
 ---
 title: "Customization"
 description: "Customize your Kanban boards with rich content, actions, and filtering."
-canonical_url: "https://relaticle.github.io/essentials/customization"
+canonical_url: "https://relaticle.github.io/flowforge/essentials/customization"
 ---
 # Customization
 
@@ -9,7 +9,7 @@ canonical_url: "https://relaticle.github.io/essentials/customization"
 
 <callout type="info">
 
-Sections marked "Modern boards only" work on pages that extend a `Modern` board class. A classic board ignores them. See [Modern board](https://relaticle.github.io/essentials/integration-patterns#modern-board).
+Sections marked "Modern boards only" work on pages that extend a `Modern` board class. A classic board ignores them. See [Modern board](https://relaticle.github.io/flowforge/essentials/integration-patterns#modern-board).
 
 </callout>
 
@@ -61,79 +61,11 @@ use Relaticle\Flowforge\Components\CardFlex;
 
 ### CardFlex Options
 
-<table>
-<thead>
-  <tr>
-    <th>
-      Method
-    </th>
-    
-    <th>
-      Description
-    </th>
-    
-    <th>
-      Default
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <code>
-        wrap(bool $wrap = true)
-      </code>
-    </td>
-    
-    <td>
-      Enable/disable wrapping
-    </td>
-    
-    <td>
-      <code>
-        true
-      </code>
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        justify(string $justify)
-      </code>
-    </td>
-    
-    <td>
-      Horizontal alignment
-    </td>
-    
-    <td>
-      <code>
-        'start'
-      </code>
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        align(string $align)
-      </code>
-    </td>
-    
-    <td>
-      Vertical alignment
-    </td>
-    
-    <td>
-      <code>
-        'center'
-      </code>
-    </td>
-  </tr>
-</tbody>
-</table>
+| Method | Description | Default |
+| --- | --- | --- |
+| `wrap(bool $wrap = true)` | Enable/disable wrapping | `true` |
+| `justify(string $justify)` | Horizontal alignment | `'start'` |
+| `align(string $align)` | Vertical alignment | `'center'` |
 
 ### Real-World Example
 
@@ -291,7 +223,7 @@ The header reads `3/3` and takes the warning color at the limit. A full column r
 
 ## Styling a Modern Board
 
-Modern boards style through CSS variables, class hooks and data attributes. The [Design System](https://relaticle.github.io/essentials/design-system) page lists every one and the rules for overriding them.
+Modern boards style through CSS variables, class hooks and data attributes. The [Design System](https://relaticle.github.io/flowforge/essentials/design-system) page lists every one and the rules for overriding them.
 
 ## Card Actions
 
@@ -685,4 +617,4 @@ When both are set, `hidden(true)` wins over `visible(true)`.
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/flowforge/sitemap.md) for all pages.

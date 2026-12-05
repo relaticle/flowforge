@@ -1,7 +1,7 @@
 ---
 title: "API Reference"
 description: "Complete reference for Flowforge configuration methods."
-canonical_url: "https://relaticle.github.io/essentials/api-reference"
+canonical_url: "https://relaticle.github.io/flowforge/essentials/api-reference"
 ---
 # API Reference
 
@@ -9,505 +9,35 @@ canonical_url: "https://relaticle.github.io/essentials/api-reference"
 
 ## Board Configuration
 
-<table>
-<thead>
-  <tr>
-    <th>
-      Method
-    </th>
-    
-    <th>
-      Description
-    </th>
-    
-    <th>
-      Required
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <code>
-        query(Builder)
-      </code>
-    </td>
-    
-    <td>
-      Set the Eloquent query as data source
-    </td>
-    
-    <td>
-      Yes
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        columnIdentifier(string)
-      </code>
-    </td>
-    
-    <td>
-      Field name for column status
-    </td>
-    
-    <td>
-      Yes
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        positionIdentifier(string)
-      </code>
-    </td>
-    
-    <td>
-      Field name for drag-drop ordering
-    </td>
-    
-    <td>
-      Yes
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        columns(array)
-      </code>
-    </td>
-    
-    <td>
-      Define board columns
-    </td>
-    
-    <td>
-      Yes
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        recordTitleAttribute(string)
-      </code>
-    </td>
-    
-    <td>
-      Field name for card titles
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        cardLabel(string|Closure|null)
-      </code>
-    </td>
-    
-    <td>
-      Name of a single card, e.g. "Task"
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        pluralCardLabel(string|Closure|null)
-      </code>
-    </td>
-    
-    <td>
-      Name of a set of cards, e.g. "Tasks"
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        cardSchema(Closure)
-      </code>
-    </td>
-    
-    <td>
-      Rich card content using Schema
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        cardActions(array)
-      </code>
-    </td>
-    
-    <td>
-      Actions available on each card
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        columnActions(array)
-      </code>
-    </td>
-    
-    <td>
-      Actions available on column headers
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        searchable(array)
-      </code>
-    </td>
-    
-    <td>
-      Enable search on specified fields
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        filters(array)
-      </code>
-    </td>
-    
-    <td>
-      Add filtering capabilities
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        cardAction(string)
-      </code>
-    </td>
-    
-    <td>
-      Make cards clickable with action
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        cardsPerColumn(int)
-      </code>
-    </td>
-    
-    <td>
-      Cards to load per column (pagination)
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        filtersFormWidth(Width)
-      </code>
-    </td>
-    
-    <td>
-      Filter panel width
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        filtersFormColumns(int)
-      </code>
-    </td>
-    
-    <td>
-      Columns in filter form
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        filtersLayout(FiltersLayout)
-      </code>
-    </td>
-    
-    <td>
-      Filter display layout (Dropdown, AboveContent, etc.)
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        headerToolbar(bool)
-      </code>
-    </td>
-    
-    <td>
-      Render filters/search inline with page title
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        collapseEmptyColumns(bool)
-      </code>
-    </td>
-    
-    <td>
-      Collapse columns holding no cards into a rail
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        collapsedColumns(array|Closure)
-      </code>
-    </td>
-    
-    <td>
-      Collapse the listed column ids into a rail. Unknown and hidden ids are ignored
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        collapseAllColumns(bool|Closure)
-      </code>
-    </td>
-    
-    <td>
-      Collapse every visible column into a rail
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        collapsibleColumns(?Closure)
-      </code>
-    </td>
-    
-    <td>
-      Let users toggle a column by double-clicking its empty space or its header (one without a <code>
-        columnHeaderMenu()
-      </code>
-      
-      ), or clicking its rail. Columns from <code>
-        collapsedColumns()
-      </code>
-      
-       or <code>
-        collapseAllColumns()
-      </code>
-      
-       expand from the rail. The closure receives <code>
-        string $columnId
-      </code>
-      
-       and <code>
-        bool $collapsed
-      </code>
-      
-       (the new state)
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        columnHeaderMenu(?Closure)
-      </code>
-    </td>
-    
-    <td>
-      Turn the column heading into a menu trigger. The closure receives <code>
-        array $column
-      </code>
-      
-       and returns an <code>
-        Htmlable
-      </code>
-      
-       block, or <code>
-        null
-      </code>
-      
-       for none. The panel holds the block, then the column actions as list items
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        addColumnUsing(?Closure)
-      </code>
-    </td>
-    
-    <td>
-      Show an add column tile after the last column. The closure receives <code>
-        string $name
-      </code>
-      
-      , the trimmed name the user typed. Throw a <code>
-        ValidationException
-      </code>
-      
-       to show its first message under the input. Leave it unset to hide the tile
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        addColumnLabel(string|Closure|null)
-      </code>
-    </td>
-    
-    <td>
-      The tile's tooltip and input label. Defaults to "Add column"
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        addColumnPlaceholder(string|Closure|null)
-      </code>
-    </td>
-    
-    <td>
-      The input's placeholder. Defaults to "Column name"
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        addColumnColorLabel(string|Closure|null)
-      </code>
-    </td>
-    
-    <td>
-      The accessible name of each swatch in the color picker. <code>
-        :color
-      </code>
-      
-       stands for the palette label. Defaults to "Set color to <color>
-        
-      </color>
-      
-      "
-    </td>
-    
-    <td>
-      
-    </td>
-  </tr>
-</tbody>
-</table>
+| Method | Description | Required |
+| --- | --- | --- |
+| `query(Builder)` | Set the Eloquent query as data source | Yes |
+| `columnIdentifier(string)` | Field name for column status | Yes |
+| `positionIdentifier(string)` | Field name for drag-drop ordering | Yes |
+| `columns(array)` | Define board columns | Yes |
+| `recordTitleAttribute(string)` | Field name for card titles |  |
+| `cardLabel(string\|Closure\|null)` | Name of a single card, e.g. "Task" |  |
+| `pluralCardLabel(string\|Closure\|null)` | Name of a set of cards, e.g. "Tasks" |  |
+| `cardSchema(Closure)` | Rich card content using Schema |  |
+| `cardActions(array)` | Actions available on each card |  |
+| `columnActions(array)` | Actions available on column headers |  |
+| `searchable(array)` | Enable search on specified fields |  |
+| `filters(array)` | Add filtering capabilities |  |
+| `cardAction(string)` | Make cards clickable with action |  |
+| `cardsPerColumn(int)` | Cards to load per column (pagination) |  |
+| `filtersFormWidth(Width)` | Filter panel width |  |
+| `filtersFormColumns(int)` | Columns in filter form |  |
+| `filtersLayout(FiltersLayout)` | Filter display layout (Dropdown, AboveContent, etc.) |  |
+| `headerToolbar(bool)` | Render filters/search inline with page title |  |
+| `collapseEmptyColumns(bool)` | Collapse columns holding no cards into a rail |  |
+| `collapsedColumns(array\|Closure)` | Collapse the listed column ids into a rail. Unknown and hidden ids are ignored |  |
+| `collapseAllColumns(bool\|Closure)` | Collapse every visible column into a rail |  |
+| `collapsibleColumns(?Closure)` | Let users toggle a column by double-clicking its empty space or its header (one without a `columnHeaderMenu()`), or clicking its rail. Columns from `collapsedColumns()` or `collapseAllColumns()` expand from the rail. The closure receives `string $columnId` and `bool $collapsed` (the new state) |  |
+| `columnHeaderMenu(?Closure)` | Turn the column heading into a menu trigger. The closure receives `array $column` and returns an `Htmlable` block, or `null` for none. The panel holds the block, then the column actions as list items |  |
+| `addColumnUsing(?Closure)` | Show an add column tile after the last column. The closure receives `string $name`, the trimmed name the user typed. Throw a `ValidationException` to show its first message under the input. Leave it unset to hide the tile |  |
+| `addColumnLabel(string\|Closure\|null)` | The tile's tooltip and input label. Defaults to "Add column" |  |
+| `addColumnPlaceholder(string\|Closure\|null)` | The input's placeholder. Defaults to "Column name" |  |
+| `addColumnColorLabel(string\|Closure\|null)` | The accessible name of each swatch in the color picker. `:color` stands for the palette label. Defaults to "Set color to <color>    </color>  " |  |
 
 ## Board Methods
 
@@ -632,105 +162,16 @@ use Filament\Support\Enums\Width;
 
 These settings apply to Modern boards only. A classic board ignores them.
 
-<table>
-<thead>
-  <tr>
-    <th>
-      Method
-    </th>
-    
-    <th>
-      Purpose
-    </th>
-  </tr>
-</thead>
+| Method | Purpose |
+| --- | --- |
+| `createCardAction(Action\|Closure\|null)` | The action behind the header `+` and the add row |
+| `columnSummary(?Closure)` | Header text per column, from the filtered column query |
+| `groupings(array\|Closure)` | "Group by" options, each a `Grouping` |
+| `lanesPerPage(int)` | Lanes rendered before "Show more lanes" (default 10) |
+| `Column::limit(int\|Closure\|null)` | Hard limit per column |
+| `authorizeCardMove()` / `persistCardMove()` | Page hooks for checks and custom writes |
 
-<tbody>
-  <tr>
-    <td>
-      <code>
-        createCardAction(Action|Closure|null)
-      </code>
-    </td>
-    
-    <td>
-      The action behind the header <code>
-        +
-      </code>
-      
-       and the add row
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        columnSummary(?Closure)
-      </code>
-    </td>
-    
-    <td>
-      Header text per column, from the filtered column query
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        groupings(array|Closure)
-      </code>
-    </td>
-    
-    <td>
-      "Group by" options, each a <code>
-        Grouping
-      </code>
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        lanesPerPage(int)
-      </code>
-    </td>
-    
-    <td>
-      Lanes rendered before "Show more lanes" (default 10)
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        Column::limit(int|Closure|null)
-      </code>
-    </td>
-    
-    <td>
-      Hard limit per column
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        authorizeCardMove()
-      </code>
-      
-       / <code>
-        persistCardMove()
-      </code>
-    </td>
-    
-    <td>
-      Page hooks for checks and custom writes
-    </td>
-  </tr>
-</tbody>
-</table>
-
-See [Customization](https://relaticle.github.io/essentials/customization) for the add card action, card components, summaries and limits. See [Swimlanes](https://relaticle.github.io/essentials/swimlanes) for groupings and lanes, and [Design System](https://relaticle.github.io/essentials/design-system) for styling.
+See [Customization](https://relaticle.github.io/flowforge/essentials/customization) for the add card action, card components, summaries and limits. See [Swimlanes](https://relaticle.github.io/flowforge/essentials/swimlanes) for groupings and lanes, and [Design System](https://relaticle.github.io/flowforge/essentials/design-system) for styling.
 
 ## Column Configuration
 
@@ -752,14 +193,14 @@ Column::enum(TaskStatus::Todo)                   // identifier = $enum->value
 
 When the enum implements `HasLabel`, `HasColor`, or `HasIcon` those values are
 applied automatically; missing contracts are skipped. See the
-[Column Configuration guide](https://relaticle.github.io/essentials/customization#building-columns-from-enums)
+[Column Configuration guide](https://relaticle.github.io/flowforge/essentials/customization#building-columns-from-enums)
 for a full example.
 
 ### Conditional visibility
 
 Hidden columns are excluded from all column getters (`getColumns()`,
 `getColumnIdentifiers()`, `getColumnLabels()`, `getColumnColors()`). See
-[Conditional Visibility](https://relaticle.github.io/essentials/customization#conditional-visibility)
+[Conditional Visibility](https://relaticle.github.io/flowforge/essentials/customization#conditional-visibility)
 for a worked example.
 
 ### Available Colors
@@ -796,7 +237,7 @@ $this->moveCard(
 ): bool
 ```
 
-Override `authorizeCardMove()` and `persistCardMove()` instead of `moveCard()`. See [Custom Card Movement Logic](https://relaticle.github.io/essentials/integration-patterns#custom-card-movement-logic).
+Override `authorizeCardMove()` and `persistCardMove()` instead of `moveCard()`. See [Custom Card Movement Logic](https://relaticle.github.io/flowforge/essentials/integration-patterns#custom-card-movement-logic).
 
 ### Pagination Control
 
@@ -829,103 +270,11 @@ $this->getBoardPositionInColumn(string $columnId): string
 
 Flowforge dispatches these events for frontend integration and custom logic:
 
-<table>
-<thead>
-  <tr>
-    <th>
-      Event
-    </th>
-    
-    <th>
-      Payload
-    </th>
-    
-    <th>
-      When Fired
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <code>
-        kanban-card-moved
-      </code>
-    </td>
-    
-    <td>
-      <code>
-        cardId
-      </code>
-      
-      , <code>
-        columnId
-      </code>
-      
-      , <code>
-        position
-      </code>
-    </td>
-    
-    <td>
-      After a card is moved
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        kanban-items-loaded
-      </code>
-    </td>
-    
-    <td>
-      <code>
-        columnId
-      </code>
-      
-      , <code>
-        loadedCount
-      </code>
-      
-      , <code>
-        totalCount
-      </code>
-      
-      , <code>
-        isFullyLoaded
-      </code>
-    </td>
-    
-    <td>
-      After pagination loads more cards
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        kanban-all-items-loaded
-      </code>
-    </td>
-    
-    <td>
-      <code>
-        columnId
-      </code>
-      
-      , <code>
-        totalCount
-      </code>
-    </td>
-    
-    <td>
-      After "Load All" completes
-    </td>
-  </tr>
-</tbody>
-</table>
+| Event | Payload | When Fired |
+| --- | --- | --- |
+| `kanban-card-moved` | `cardId`, `columnId`, `position` | After a card is moved |
+| `kanban-items-loaded` | `columnId`, `loadedCount`, `totalCount`, `isFullyLoaded` | After pagination loads more cards |
+| `kanban-all-items-loaded` | `columnId`, `totalCount` | After "Load All" completes |
 
 ### Listening to Events
 
@@ -958,4 +307,4 @@ document.addEventListener('livewire:init', () => {
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/flowforge/sitemap.md) for all pages.

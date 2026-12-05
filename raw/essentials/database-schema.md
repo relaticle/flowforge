@@ -1,7 +1,7 @@
 ---
 title: "Database Schema"
 description: "Set up your database for drag-and-drop Kanban functionality."
-canonical_url: "https://relaticle.github.io/essentials/database-schema"
+canonical_url: "https://relaticle.github.io/flowforge/essentials/database-schema"
 ---
 # Database Schema
 
@@ -73,89 +73,12 @@ $table->decimal('position', 20, 10)->nullable();
 
 Flowforge v3.x uses `DECIMAL(20,10)` for position storage:
 
-<table>
-<thead>
-  <tr>
-    <th>
-      Property
-    </th>
-    
-    <th>
-      Value
-    </th>
-    
-    <th>
-      Purpose
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <strong>
-        Total Digits
-      </strong>
-    </td>
-    
-    <td>
-      20
-    </td>
-    
-    <td>
-      Maximum precision
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Decimal Places
-      </strong>
-    </td>
-    
-    <td>
-      10
-    </td>
-    
-    <td>
-      Supports ~33 bisections before precision loss
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Default Gap
-      </strong>
-    </td>
-    
-    <td>
-      65535
-    </td>
-    
-    <td>
-      Initial spacing between positions
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Min Gap
-      </strong>
-    </td>
-    
-    <td>
-      0.0001
-    </td>
-    
-    <td>
-      Triggers automatic rebalancing
-    </td>
-  </tr>
-</tbody>
-</table>
+| Property | Value | Purpose |
+| --- | --- | --- |
+| **Total Digits** | 20 | Maximum precision |
+| **Decimal Places** | 10 | Supports ~33 bisections before precision loss |
+| **Default Gap** | 65535 | Initial spacing between positions |
+| **Min Gap** | 0.0001 | Triggers automatic rebalancing |
 
 The system uses **BCMath** for arbitrary precision arithmetic, ensuring consistent calculations across all database systems.
 
@@ -244,81 +167,13 @@ class TaskFactory extends Factory
 
 ### DecimalPosition Methods
 
-<table>
-<thead>
-  <tr>
-    <th>
-      Method
-    </th>
-    
-    <th>
-      Purpose
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <code>
-        forEmptyColumn()
-      </code>
-    </td>
-    
-    <td>
-      Get initial position for empty column (65535)
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        after($position)
-      </code>
-    </td>
-    
-    <td>
-      Get position after given position
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        before($position)
-      </code>
-    </td>
-    
-    <td>
-      Get position before given position
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        between($after, $before)
-      </code>
-    </td>
-    
-    <td>
-      Get position between two positions (with jitter)
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        betweenExact($after, $before)
-      </code>
-    </td>
-    
-    <td>
-      Get exact midpoint (deterministic)
-    </td>
-  </tr>
-</tbody>
-</table>
+| Method | Purpose |
+| --- | --- |
+| `forEmptyColumn()` | Get initial position for empty column (65535) |
+| `after($position)` | Get position after given position |
+| `before($position)` | Get position before given position |
+| `between($after, $before)` | Get position between two positions (with jitter) |
+| `betweenExact($after, $before)` | Get exact midpoint (deterministic) |
 
 ## Position Management Commands
 
@@ -382,4 +237,4 @@ If a unique constraint violation occurs (rare with jitter), Flowforge automatica
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/flowforge/sitemap.md) for all pages.

@@ -1,7 +1,7 @@
 ---
 title: "Contributing"
 description: "How to contribute to Flowforge"
-canonical_url: "https://relaticle.github.io/community/contributing"
+canonical_url: "https://relaticle.github.io/flowforge/community/contributing"
 ---
 # Contributing
 
@@ -45,4 +45,4 @@ That's it! Keep it simple and focused. 🚀
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/flowforge/sitemap.md) for all pages.
