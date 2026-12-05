@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v4.4.3 - 2026-12-05
+
+<!-- Release notes generated using configuration in .github/release.yml at 4.x -->
+### What's Changed
+
+#### Other Changes
+
+* build(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3 in the github-actions group by @dependabot[bot] in https://github.com/relaticle/flowforge/pull/236
+* build(deps): bump hono from 4.13.13 to 4.13.19 in /docs in the npm-security group across 1 directory by @dependabot[bot] in https://github.com/relaticle/flowforge/pull/238
+* build(deps): bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.0 in the github-actions group by @dependabot[bot] in https://github.com/relaticle/flowforge/pull/239
+* build(deps): bump @nuxt/ui from 4.12.0 to 4.13.0 in /docs in the npm-minor-patch group by @dependabot[bot] in https://github.com/relaticle/flowforge/pull/240
+* build(deps): bump glob from 14.0.4 to 14.0.7 in /docs in the npm-security group across 1 directory by @dependabot[bot] in https://github.com/relaticle/flowforge/pull/242
+* build(deps-dev): bump cross-spawn from 6.0.6 to 6.0.10 in the npm_and_yarn group across 1 directory by @dependabot[bot] in https://github.com/relaticle/flowforge/pull/243
+* build(deps): bump the npm-security group across 1 directory with 3 updates by @dependabot[bot] in https://github.com/relaticle/flowforge/pull/244
+* build(deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /docs in the npm-security group across 1 directory by @dependabot[bot] in https://github.com/relaticle/flowforge/pull/245
+* build(deps): bump the github-actions group with 2 updates by @dependabot[bot] in https://github.com/relaticle/flowforge/pull/246
+* build(deps): bump the npm-minor-patch group in /docs with 4 updates by @dependabot[bot] in https://github.com/relaticle/flowforge/pull/247
+* build(deps): bump better-sqlite3 from 12.11.1 to 13.2.0 in /docs by @dependabot[bot] in https://github.com/relaticle/flowforge/pull/241
+
+**Full Changelog**: https://github.com/relaticle/flowforge/compare/v4.4.2...v4.4.3
+
 ## v4.0.12 - 2026-05-12
 
 ### What's Changed
