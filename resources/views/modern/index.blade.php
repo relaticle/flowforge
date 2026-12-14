@@ -13,6 +13,7 @@
 <div
     class="ff-board"
     data-lanes-writable="{{ $config['lanesWritable'] ? 'true' : 'false' }}"
+    @if ($config['rememberPosition'] ?? false) data-remember-position="{{ $this->getName() }}" @endif
     x-load
     x-load-src="{{ FilamentAsset::getAlpineComponentSrc('flowforge-modern', package: 'relaticle/flowforge') }}"
     x-data="flowforgeModern()"
