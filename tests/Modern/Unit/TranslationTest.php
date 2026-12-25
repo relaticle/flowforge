@@ -7,11 +7,11 @@ test('every bundled locale defines the same keys as English', function (string $
     $translated = array_keys(require __DIR__ . "/../../../resources/lang/{$locale}/flowforge.php");
 
     expect($translated)->toEqualCanonicalizing($english);
-})->with(['de', 'es', 'nl']);
+})->with(['de', 'es', 'it', 'nl']);
 
 test('the column label keeps the card label as given in each locale', function (string $locale): void {
     app()->setLocale($locale);
 
     expect(__('flowforge::flowforge.column_label', ['column' => 'Backlog', 'count' => 2, 'cards' => 'Datensätze']))
         ->toBe('Backlog, 2 Datensätze');
-})->with(['en', 'de', 'es', 'nl']);
+})->with(['en', 'de', 'es', 'it', 'nl']);
