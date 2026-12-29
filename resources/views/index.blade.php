@@ -12,7 +12,8 @@
             columnField: '{{ $config['columnIdentifierAttribute'] }}',
             cardLabel: @js($config['cardLabel']),
             pluralCardLabel: @js($config['pluralCardLabel']),
-        }
+        },
+        rememberPosition: @js(($config['rememberPosition'] ?? false) ? $this->getName() : null),
     })"
 >
 
@@ -22,7 +23,7 @@
 
     <!-- Board Content -->
     <div class="flex-1 overflow-hidden h-full">
-        <div class="flex flex-row h-full overflow-x-auto overflow-y-hidden gap-x-5">
+        <div class="flowforge-columns flex flex-row h-full overflow-x-auto overflow-y-hidden gap-x-5">
             @foreach($columns as $columnId => $column)
                 <x-flowforge::column
                     :columnId="$columnId"

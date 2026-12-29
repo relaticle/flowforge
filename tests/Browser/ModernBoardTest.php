@@ -192,6 +192,63 @@ function boardTraySampler(int $budgetMilliseconds): string
     JS;
 }
 
+function boardFill(string $column, int $cards): void
+{
+    foreach (range(1, $cards) as $index) {
+        Task::query()->create([
+            'title' => "Card {$index}",
+            'status' => $column,
+            'priority' => ['low', 'medium', 'high'][$index % 3],
+            'order_position' => ($index * 1000) . '.0000000000',
+        ]);
+    }
+}
+
+function boardScrollTo(AwaitableWebpage $page, string $selector, int $left, int $top): void
+{
+    $selectorJson = json_encode($selector);
+
+    $page->script("document.querySelector({$selectorJson}).scrollTo({ left: {$left}, top: {$top}, behavior: 'instant' })");
+}
+
+function boardScrolled(AwaitableWebpage $page, string $selector): ?array
+{
+    $selectorJson = json_encode($selector);
+
+    return $page->script(<<<JS
+        (() => {
+            const scroller = document.querySelector({$selectorJson});
+
+            return scroller ? [Math.round(scroller.scrollLeft), Math.round(scroller.scrollTop)] : null;
+        })()
+    JS);
+}
+
+// The host app's Tailwind build lays out a classic board, and the test panel has none.
+function boardClassicLayout(): string
+{
+    return <<<'JS'
+        document.addEventListener('DOMContentLoaded', () => {
+            const style = document.createElement('style');
+
+            style.textContent = '.flowforge-columns { display: flex; overflow-x: auto; } .flowforge-column { flex: 0 0 300px; } .flowforge-column-content { overflow-y: auto; }';
+            document.head.append(style);
+        });
+    JS;
+}
+
+function boardRemembered(): string
+{
+    return <<<'JS'
+        Object.keys(sessionStorage)
+            .filter((key) => key.startsWith('flowforge:position:'))
+            .flatMap((key) => Object.entries(JSON.parse(sessionStorage.getItem(key))))
+            .map(([scroller, { left, top }]) => `${scroller}=${left},${top}`)
+            .sort()
+            .join(' ')
+    JS;
+}
+
 beforeEach(function () {
     actingAs(BrowserUser::query()->create(['name' => 'Ada', 'email' => 'ada@example.com', 'password' => 'secret']));
 });
@@ -1466,4 +1523,110 @@ test('the add column tile in lanes adds a column and every lane gets its cell', 
 
     expect($page->script("document.querySelectorAll('.ff-cell').length"))->toBe(2 * 3)
         ->and($page->script("document.querySelectorAll('[data-column-id=\"Won\"]').length"))->toBe(2);
+});
+
+test('a board that remembers its position reopens where it was scrolled', function (string $path, string $board, string $column, ?string $layout) {
+    boardFill('todo', 20);
+    $page = boardPage($path)->resize(640, 600);
+    $pointer = Pointer::on($page);
+
+    if ($layout !== null) {
+        PageHandle::navigateWithInitScript($page, $path, $layout);
+    }
+
+    boardScrollTo($page, $board, 180, 0);
+    boardScrollTo($page, $column, 0, 60);
+    $pointer->untilScript(boardRemembered(), 'board=180,0 column:todo=0,60');
+
+    $page->refresh();
+    $pointer->untilEquals(fn () => boardScrolled($page, $board), [180, 0], 'the board scroll after a reload');
+
+    expect(boardScrolled($page, $column))->toBe([0, 60])
+        ->and($page->script("Object.keys(sessionStorage).filter((key) => key.startsWith('flowforge:position:') && key.endsWith(':{$path}')).length"))->toBe(1);
+
+    $page->assertNoJavaScriptErrors();
+})->with([
+    'modern' => ['/modern/test-remember-position-board', '.ff-columns', '.ff-cards[data-column-id="todo"]', null],
+    'classic' => ['/modern/test-classic-remember-position-board', '.flowforge-columns', '.flowforge-column-content[data-column-id="todo"]', boardClassicLayout()],
+]);
+
+test('a remembered position survives leaving the board and coming back on an spa visit', function (string $return) {
+    boardFill('todo', 20);
+    $page = boardPage('/modern/test-remember-position-board')->resize(640, 600);
+    $pointer = Pointer::on($page);
+    $board = '.ff-columns';
+    $column = '.ff-cards[data-column-id="todo"]';
+    $page->script('window.__spaVisit = true');
+
+    boardScrollTo($page, $board, 180, 0);
+    boardScrollTo($page, $column, 0, 140);
+    $pointer->untilScript(boardRemembered(), 'board=180,0 column:todo=0,140');
+
+    $page->script("window.Livewire.navigate('/modern/test-board')");
+    $pointer->untilScript("location.pathname === '/modern/test-board' && document.querySelector('.ff-board:not([data-remember-position])') !== null");
+
+    expect(boardScrolled($page, $board))->toBe([0, 0]);
+
+    $page->script($return);
+    $pointer->untilEquals(fn () => boardScrolled($page, $board), [180, 0], 'the board scroll after coming back');
+
+    expect(boardScrolled($page, $column))->toBe([0, 140]);
+
+    $page->assertScript('window.__spaVisit === true')
+        ->assertNoJavaScriptErrors();
+})->with([
+    'a new visit' => ["window.Livewire.navigate('/modern/test-remember-position-board')"],
+    'the back button' => ['history.back()'],
+]);
+
+test('a position scrolled just before the board goes away is still stored', function (string $leave) {
+    boardSeed();
+    $page = boardPage('/modern/test-remember-position-board')->resize(640, 600);
+    $remembered = boardRemembered();
+
+    $stored = $page->script(<<<JS
+        (async () => {
+            const board = document.querySelector('.ff-columns');
+            const remembered = () => {$remembered};
+
+            board.scrollTo({ left: 180, behavior: 'instant' });
+            await new Promise((resolve) => board.addEventListener('scroll', resolve, { once: true }));
+
+            const before = remembered();
+
+            {$leave};
+
+            return [before, remembered()];
+        })()
+    JS);
+
+    expect($stored)->toBe(['', 'board=180,0']);
+})->with([
+    'on an spa visit' => ["window.Alpine.destroyTree(document.querySelector('.ff-board'))"],
+    'on a page load' => ["window.dispatchEvent(new Event('pagehide'))"],
+]);
+
+test('a board grouped into lanes remembers how far it was scrolled both ways', function () {
+    boardFill('todo', 36);
+    $page = boardPage('/modern/test-remember-position-board?groupBy=priority')->resize(640, 600);
+    $pointer = Pointer::on($page);
+
+    boardScrollTo($page, '.ff-lanes', 150, 200);
+    $pointer->untilScript(boardRemembered(), 'lanes=150,200');
+
+    $page->refresh();
+    $pointer->untilEquals(fn () => boardScrolled($page, '.ff-lanes'), [150, 200], 'the lanes scroll after a reload');
+});
+
+test('a board without rememberPosition stores no position', function () {
+    boardFill('todo', 20);
+    $page = boardPage('/modern/test-grouped-board')->resize(520, 600);
+    $pointer = Pointer::on($page);
+
+    boardScrollTo($page, '.ff-columns', 80, 0);
+    boardScrollTo($page, '.ff-cards[data-column-id="todo"]', 0, 140);
+    $pointer->untilEquals(fn () => boardScrolled($page, '.ff-columns'), [80, 0], 'the board scroll');
+    $page->script('new Promise((resolve) => setTimeout(resolve, 400))');
+
+    expect($page->script(boardRemembered()))->toBe('');
 });

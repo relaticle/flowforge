@@ -46,6 +46,8 @@ class Board extends ViewComponent
 
     protected bool $collapseEmptyColumns = false;
 
+    protected bool $rememberPosition = false;
+
     final public function __construct(HasBoard $livewire)
     {
         $this->livewire($livewire);
@@ -91,6 +93,22 @@ class Board extends ViewComponent
         return $this->collapseEmptyColumns;
     }
 
+    /**
+     * Remember how far the board and each of its columns are scrolled, and
+     * return there when the board is opened again in the same browser tab.
+     */
+    public function rememberPosition(bool $condition = true): static
+    {
+        $this->rememberPosition = $condition;
+
+        return $this;
+    }
+
+    public function remembersPosition(): bool
+    {
+        return $this->rememberPosition;
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -129,6 +147,7 @@ class Board extends ViewComponent
                 'cardLabel' => $this->getCardLabel(),
                 'pluralCardLabel' => $this->getPluralCardLabel(),
                 'headerToolbar' => $this->hasHeaderToolbar(),
+                'rememberPosition' => $this->remembersPosition(),
                 'collapsible' => $this->isColumnCollapsible(),
                 'canAddColumns' => $this->canAddColumns(),
                 'addColumnLabel' => $this->getAddColumnLabel(),

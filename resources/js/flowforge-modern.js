@@ -1,3 +1,5 @@
+import rememberPosition from './remember-position.js';
+
 const FLOWFORGE_TOKENS = [
     '--ff-surface',
     '--ff-surface-sunken',
@@ -105,8 +107,19 @@ export default function flowforgeModern() {
         addingColumnPending: false,
         placeholder: null,
         stopTrackingPointer: null,
+        stopRememberingPosition: null,
 
         init() {
+            const positionName = this.$root.dataset.rememberPosition;
+
+            if (positionName) {
+                this.stopRememberingPosition = rememberPosition(this.$root, positionName, {
+                    board: '.ff-columns',
+                    lanes: '.ff-lanes',
+                    column: '.ff-cards',
+                });
+            }
+
             this.$wire.$on('kanban-items-loaded', (event) => {
                 const { columnId, isFullyLoaded } = event;
 
@@ -114,6 +127,10 @@ export default function flowforgeModern() {
                     this.fullyLoaded[columnId] = true;
                 }
             });
+        },
+
+        destroy() {
+            this.stopRememberingPosition?.();
         },
 
         configureSortable(el) {

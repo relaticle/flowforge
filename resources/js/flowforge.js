@@ -1,11 +1,21 @@
-export default function flowforge({state}) {
+import rememberPosition from './remember-position.js';
+
+export default function flowforge({state, rememberPosition: positionName = null}) {
     return {
         state,
         dragOverColumn: null,
         isLoading: {},
         fullyLoaded: {},
+        stopRememberingPosition: null,
 
         init() {
+            if (positionName) {
+                this.stopRememberingPosition = rememberPosition(this.$root, positionName, {
+                    board: '.flowforge-columns',
+                    column: '.flowforge-column-content',
+                });
+            }
+
             this.$wire.$on('kanban-items-loaded', (event) => {
                 const { columnId, isFullyLoaded } = event;
                 if (isFullyLoaded) {
@@ -14,6 +24,10 @@ export default function flowforge({state}) {
             });
 
             this.$nextTick(() => this.enhanceSortableScroll());
+        },
+
+        destroy() {
+            this.stopRememberingPosition?.();
         },
 
         enhanceSortableScroll() {
